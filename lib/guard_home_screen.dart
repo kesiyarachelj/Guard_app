@@ -67,7 +67,7 @@ class _GuardHomeScreenState extends State<GuardHomeScreen> {
         .where("status", isEqualTo: "pending")
         .snapshots()
         .listen((snapshot) {
-      if (snapshot.docs.isNotEmpty && isOnline) {
+      if (snapshot.docs.isNotEmpty) {
         String rideId = snapshot.docs.first.id;
         showRideDialog(rideId);
       }
